@@ -1,0 +1,60 @@
+image:
+  repository: ghcr.io/gethomepage/homepage
+  # default: Chart.appVersion
+  tag: ""
+  pullPolicy: IfNotPresent
+
+replicas: 1
+
+# public hostname: HTTPRoute hostname and HOMEPAGE_ALLOWED_HOSTS
+# https://gethomepage.dev/installation/#homepage_allowed_hosts
+host: ""
+
+# Kubernetes integration (config.kubernetes.mode: cluster) needs read access to the cluster
+rbac:
+  enabled: false
+  # appended to the ClusterRole rules
+  extraRules: []
+
+serviceAccount:
+  # default: release name
+  name: ""
+  annotations: {}
+
+service:
+  port: 3000
+
+httpRoute:
+  enabled: false
+  parentRefs: []
+  annotations: {}
+
+# Homepage config files /app/config/<name>.yaml, a value can be a structure or a string.
+# A string keeps the key order (toYaml sorts keys), e.g. for settings.layout.
+config:
+  bookmarks: ""
+  services: ""
+  widgets: ""
+  settings: ""
+  # mode: disable | cluster (needs rbac.enabled); gateway: true - HTTPRoute discovery
+  kubernetes:
+    mode: disable
+  docker: ""
+  custom.css: ""
+  custom.js: ""
+
+# extra env, list of EnvVar
+env: []
+envFrom: []
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 128Mi
+  limits:
+    memory: 512Mi
+
+podAnnotations: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}
