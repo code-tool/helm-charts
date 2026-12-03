@@ -1,0 +1,44 @@
+{{- if and .Values.httpRoute.enabled .Values.oidc.enabled }}
+{{- if not .Values.oidc.existingSecret }}
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ include "homepage.fullname" . }}-oidc
+  labels:
+    {{- include "homepage.labels" . | nindent 4 }}
+type: Opaque
+data:
+  client-secret: {{ required "oidc.clientSecret or oidc.existingSecret is required" .Values.oidc.clientSecret | toString | b64enc }}
+---
+{{- end }}
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: {{ include "homepage.fullname" . }}
+  labels:
+    {{- include "homepage.labels" . | nindent 4 }}
+spec:
+  {{- with .Values.oidc.mergeType }}
+  mergeType: {{ . }}
+  {{- end }}
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: {{ include "homepage.fullname" . }}
+  oidc:
+    provider:
+      issuer: {{ required "oidc.issuer is required" .Values.oidc.issuer | quote }}
+    clientID: {{ required "oidc.clientID is required" .Values.oidc.clientID | quote }}
+    clientSecret:
+      name: {{ .Values.oidc.existingSecret | default (printf "%s-oidc" (include "homepage.fullname" .)) }}
+    {{- with .Values.oidc.scopes }}
+    scopes:
+      {{- toYaml . | nindent 6 }}
+    {{- end }}
+    {{- with .Values.oidc.redirectURL }}
+    redirectURL: {{ . | quote }}
+    {{- end }}
+    {{- with .Values.oidc.logoutPath }}
+    logoutPath: {{ . | quote }}
+    {{- end }}
+{{- end }}

@@ -29,6 +29,23 @@ httpRoute:
   parentRefs: []
   annotations: {}
 
+# SSO via Envoy Gateway SecurityPolicy on the HTTPRoute (needs httpRoute.enabled)
+# https://gateway.envoyproxy.io/docs/tasks/security/oidc/
+oidc:
+  enabled: false
+  issuer: ""
+  clientID: ""
+  # creates <fullname>-oidc Secret (key client-secret) unless existingSecret is set
+  clientSecret: ""
+  existingSecret: ""
+  scopes: ["openid", "profile", "email"]
+  # default: <scheme>://<host>/oauth2/callback
+  redirectURL: ""
+  logoutPath: /logout
+  # StrategicMerge | JSONMerge: merge into the parent Gateway/listener SecurityPolicy
+  # (e.g. keep its IP allowlist), empty - this policy replaces the parent one
+  mergeType: StrategicMerge
+
 # Homepage config files /app/config/<name>.yaml, a value can be a structure or a string.
 # A string keeps the key order (toYaml sorts keys), e.g. for settings.layout.
 config:
