@@ -115,6 +115,18 @@ entries:
   homepage:
   - apiVersion: v2
     appVersion: v2.9.1
+    created: "2026-12-03T06:48:31.712779874Z"
+    description: Homepage dashboard, flat chart without the bjw-s common library
+    digest: 6f04f4ca3ba16905ebe211dc9e3d0f0d0bf1ff8354854d354d78ab18fa29ce9e
+    name: homepage
+    sources:
+    - https://github.com/jameswynn/helm-charts/charts/homepage
+    - https://github.com/gethomepage/homepage/
+    urls:
+    - https://github.com/code-tool/helm-charts/releases/download/homepage-0.0.2/homepage-0.0.2.tgz
+    version: 0.0.2
+  - apiVersion: v2
+    appVersion: v2.9.1
     created: "2026-12-02T22:18:26.18966892Z"
     description: Homepage dashboard, flat chart without the bjw-s common library
     digest: 613ff4e6888ccd1977b7cd77625025f3f19ae9f30e79bcb8b224bf6b3bc9fb8e
@@ -485,4 +497,4 @@ entries:
     urls:
     - https://github.com/code-tool/helm-charts/releases/download/redis-0.0.1/redis-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-02T22:18:26.189739922Z"
+generated: "2026-12-03T06:48:31.712908706Z"
