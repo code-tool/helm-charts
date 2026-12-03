@@ -1,6 +1,6 @@
 apiVersion: v2
 appVersion: v2.9.1
-version: 0.0.2
+version: 0.0.3
 description: Homepage dashboard, flat chart without the bjw-s common library
 name: homepage
 sources:
