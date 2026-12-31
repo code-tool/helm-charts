@@ -38,3 +38,12 @@ spec:
             imagePullPolicy: {{ .Values.image.pullPolicy }}
             args:
               - "--metric-url={{ .Values.metricUrl }}"
+              - "--expiration-in-minutes={{ int .Values.expirationInMinutes }}"
+            {{- with .Values.basicAuth.existingSecretName }}
+            env:
+              - name: PUSHGATEWAY_BASIC_AUTH
+                valueFrom:
+                  secretKeyRef:
+                    name: {{ . }}
+                    key: {{ $.Values.basicAuth.existingSecretKey }}
+            {{- end }}

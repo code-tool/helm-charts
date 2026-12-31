@@ -1,9 +1,13 @@
 image:
-  #repository: jorinvo/prometheus-pushgateway-cleaner
-  repository: ghcr.io/code-tool/helm-charts/prometheus-pushgateway-cleaner
-  tag: 0.5.1
+  repository: ghcr.io/code-tool/pushgateway-cleaner
+  tag: 1.0.0
   pullPolicy: IfNotPresent
 cronSchedule: "*/5 * * * *"
 metricUrl: "http://pushgateway-prometheus-pushgateway:9091/metrics"
+expirationInMinutes: 60
+basicAuth:
+  # existing Secret with a "user:password" value
+  existingSecretName: ""
+  existingSecretKey: basic-auth
 nodeSelector: {}
 tolerations: []
