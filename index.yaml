@@ -300,6 +300,14 @@ entries:
     version: 0.0.1
   pushgateway-cleaner:
   - apiVersion: v1
+    appVersion: 1.0.0
+    created: "2026-12-31T16:40:13.043113906Z"
+    digest: 74f06f764237d4510a42aa3123691ee1bf541fbe63fa180e53c6900339b7791b
+    name: pushgateway-cleaner
+    urls:
+    - https://github.com/code-tool/helm-charts/releases/download/pushgateway-cleaner-0.3.0/pushgateway-cleaner-0.3.0.tgz
+    version: 0.3.0
+  - apiVersion: v1
     created: "2026-08-03T18:09:16.026561902Z"
     digest: 19b990eacdf2b16518be49c7c297def1ab9d34af0e0c75208b53f47780d1c47c
     name: pushgateway-cleaner
@@ -509,4 +517,4 @@ entries:
     urls:
     - https://github.com/code-tool/helm-charts/releases/download/redis-0.0.1/redis-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-03T07:37:39.271393352Z"
+generated: "2026-12-31T16:40:13.043203172Z"
