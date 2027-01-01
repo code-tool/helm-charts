@@ -1,6 +1,6 @@
 name: memcached
-version: 0.0.3
-appVersion: 1.6.39
+version: 0.1.0
+appVersion: 1.6.47
 apiVersion: v2
 description: Memcached is an high-performance, distributed memory object caching system,
   generic in nature, but intended for use in speeding up dynamic web applications
