@@ -201,6 +201,23 @@ entries:
     version: 0.0.1
   memcached:
   - apiVersion: v2
+    appVersion: 1.6.47
+    created: "2027-01-01T19:07:49.988153423Z"
+    dependencies:
+    - name: common
+      repository: https://code-tool.github.io/helm-charts
+      version: 0.x.x
+    description: Memcached is an high-performance, distributed memory object caching
+      system, generic in nature, but intended for use in speeding up dynamic web applications
+    digest: f4d934390463de05f2596c2f96dccedb4351bcb9eac13dd65b35162198370f20
+    name: memcached
+    sources:
+    - https://github.com/code-tool/helm-charts/tree/main/charts/memcached
+    type: application
+    urls:
+    - https://github.com/code-tool/helm-charts/releases/download/memcached-0.1.0/memcached-0.1.0.tgz
+    version: 0.1.0
+  - apiVersion: v2
     appVersion: 1.6.39
     created: "2025-12-16T09:50:04.87364074Z"
     dependencies:
@@ -517,4 +534,4 @@ entries:
     urls:
     - https://github.com/code-tool/helm-charts/releases/download/redis-0.0.1/redis-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-31T16:40:13.043203172Z"
+generated: "2027-01-01T19:07:49.988202057Z"
