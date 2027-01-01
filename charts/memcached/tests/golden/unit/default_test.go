@@ -33,7 +33,6 @@ func TestGoldenDefault(t *testing.T) {
 			//"templates/metrics-svc.yaml",
 			"templates/networkpolicy.yaml",
 			"templates/pdb.yaml",
-			//"templates/secrets.yaml",
 			"templates/serviceaccount.yaml",
 			//"templates/servicemonitor.yaml",
 			"templates/service.yaml",

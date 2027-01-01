@@ -20,9 +20,6 @@ spec:
     metadata:
       labels: {{- include "common.labels.standard" ( dict "customLabels" $podLabels "context" $ ) | nindent 8 }}
       annotations:
-        {{- if .Values.auth.enabled }}
-        checksum/secrets: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
-        {{- end }}
         {{- if .Values.podAnnotations }}
         {{- include "common.tplvalues.render" (dict "value" .Values.podAnnotations "context" $) | nindent 8 }}
         {{- end }}
@@ -88,29 +85,13 @@ spec:
           args: {{- include "common.tplvalues.render" (dict "value" .Values.diagnosticMode.args "context" $) | nindent 12 }}
           {{- else if .Values.args }}
           args: {{- include "common.tplvalues.render" (dict "value" .Values.args "context" $) | nindent 12 }}
+          {{- else if not .Values.command }}
+          args:
+            - --port={{ .Values.containerPorts.memcached }}
           {{- end }}
-          env:
-            - name: BITNAMI_DEBUG
-              value: {{ ternary "true" "false" .Values.image.debug | quote }}
-            - name: MEMCACHED_PORT_NUMBER
-              value: {{ .Values.containerPorts.memcached | quote }}
-            {{- if .Values.auth.enabled }}
-            - name: MEMCACHED_USERNAME
-              value: {{ .Values.auth.username | quote }}
-            {{- if .Values.auth.usePasswordFiles }}
-            - name: MEMCACHED_PASSWORD_FILE
-              value: "/opt/bitnami/memcached/secrets/memcached-password"
-            {{- else }}
-            - name: MEMCACHED_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: {{ template "memcached.secretPasswordName" . }}
-                  key: memcached-password
-            {{- end }}
-            {{- end }}
-            {{- if .Values.extraEnvVars }}
-            {{- include "common.tplvalues.render" (dict "value" .Values.extraEnvVars "context" $) | nindent 12 }}
-            {{- end }}
+          {{- if .Values.extraEnvVars }}
+          env: {{- include "common.tplvalues.render" (dict "value" .Values.extraEnvVars "context" $) | nindent 12 }}
+          {{- end }}
           {{- if or .Values.extraEnvVarsCM .Values.extraEnvVarsSecret }}
           envFrom:
             {{- if .Values.extraEnvVarsCM }}
@@ -130,10 +111,8 @@ spec:
           livenessProbe: {{- include "common.tplvalues.render" (dict "value" .Values.customLivenessProbe "context" $) | nindent 12 }}
           {{- else if .Values.livenessProbe.enabled }}
           livenessProbe: {{- include "common.tplvalues.render" (dict "value" (omit .Values.livenessProbe "enabled") "context" $) | nindent 12 }}
-            exec:
-              command:
-                - pgrep
-                - memcached
+            tcpSocket:
+              port: memcache
           {{- end }}
           {{- if .Values.customReadinessProbe }}
           readinessProbe: {{- include "common.tplvalues.render" (dict "value" .Values.customReadinessProbe "context" $) | nindent 12 }}
@@ -160,15 +139,8 @@ spec:
           {{- end }}
           volumeMounts:
             - name: empty-dir
-              mountPath: /opt/bitnami/memcached/conf
-              subPath: app-conf-dir
-            - name: empty-dir
               mountPath: /tmp
               subPath: tmp-dir
-            {{- if and .Values.auth.enabled .Values.auth.usePasswordFiles }}
-            - name: memcached-secrets
-              mountPath: /opt/bitnami/memcached/secrets
-            {{- end }}
             {{- if .Values.extraVolumeMounts }}
             {{- include "common.tplvalues.render" ( dict "value" .Values.extraVolumeMounts "context" $ ) | nindent 12 }}
             {{- end }}
@@ -179,6 +151,9 @@ spec:
           {{- if .Values.metrics.containerSecurityContext.enabled }}
           securityContext: {{- include "common.compatibility.renderSecurityContext" (dict "secContext" .Values.metrics.containerSecurityContext "context" $) | nindent 12 }}
           {{- end }}
+          args:
+            - --memcached.address=localhost:{{ .Values.containerPorts.memcached }}
+            - --web.listen-address=:{{ .Values.metrics.containerPorts.metrics }}
           ports:
             - name: metrics
               containerPort: {{ .Values.metrics.containerPorts.metrics }}
@@ -228,13 +203,6 @@ spec:
             medium: "Memory"
         {{- else }}
           emptyDir: {}
-        {{- end }}
-        {{- if and .Values.auth.enabled .Values.auth.usePasswordFiles }}
-        - name: memcached-secrets
-          projected:
-            sources:
-              - secret:
-                  name:  {{ include "memcached.secretPasswordName" . }}
         {{- end }}
         {{- if .Values.extraVolumes }}
         {{- include "common.tplvalues.render" (dict "value" .Values.extraVolumes "context" $) | nindent 8 }}
